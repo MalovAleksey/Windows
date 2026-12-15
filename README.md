@@ -22,4 +22,11 @@
 **Set-ExecutionPolicy RemoteSigned -Scope Process** - разрешение на выполнение скрипта для конкретного окна.
 
 
+**Выставить 14 шрифт в putty через powershell**
+```
+Get-ChildItem "HKCU:\Software\SimonTatham\PuTTY\Sessions" | ForEach-Object {
+    Set-ItemProperty -Path $_.PSPath -Name "Font" -Value "Courier New"
+    Set-ItemProperty -Path $_.PSPath -Name "FontHeight" -Value 14
+}
+```
 
